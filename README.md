@@ -63,7 +63,7 @@ campus-route-finder/
 
    ```bash
    git clone <your-repository-url>
-   cd campus-route-finder
+   cd campus-route-finder-bfs
    ```
 
 2. Create a virtual environment.
@@ -185,17 +185,20 @@ the pseudocode, a step-by-step dry run, and the time and space complexity.
 
 **Phase 2B: Frontend. Planned.**
 
-- [ ] Connect the page to the API
-- [ ] Show the route and the distance
+- [x] Connect the page to the API
+- [x] Show the route and the distance
 
 **Phase 3: Testing and documentation. Planned.**
 
-- [ ] Complete user interface
-- [ ] Tests
-- [ ] Report and final documentation
+- [x] Complete user interface
+- [x] Tests
+- [x] Report and final documentation
 
 ## Team
 
 | Name | Role |
 | --- | --- |
-| (add name) | (add role) |
+| M. Tayyab Mehboob | Foundation, Project structure,  GitHub, Integration, report, PPT and submission |
+| Zuhra | Algorithm module |
+| Rafay | Frontend |
+| Yusra | Testing and analysis |

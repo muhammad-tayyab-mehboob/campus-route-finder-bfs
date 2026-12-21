@@ -3,6 +3,7 @@ venv/
 .venv/
 env/
 ENV/
+.deps/
 
 # Python cache files
 __pycache__/

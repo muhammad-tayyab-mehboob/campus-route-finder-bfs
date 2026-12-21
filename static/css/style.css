@@ -1,10 +1,16 @@
-/* Campus Route Finder - basic styles (Phase 1) */
+/* Campus Route Finder - styles (Phase 2B) */
 
 :root {
   --primary: #1f4e79;
+  --primary-dark: #163b5c;
   --background: #f4f6f8;
   --text: #1c1c1c;
+  --muted: #5a6673;
+  --border: #dde3e9;
   --card: #ffffff;
+  --step: #eef3f8;
+  --error-bg: #fdecec;
+  --error-text: #9b1c1c;
 }
 
 * {
@@ -19,6 +25,7 @@ body {
   line-height: 1.6;
 }
 
+/* Header and footer */
 .site-header {
   padding: 2rem 1rem;
   text-align: center;
@@ -36,15 +43,29 @@ body {
   opacity: 0.9;
 }
 
+.site-footer {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Layout */
 .container {
   max-width: 720px;
   margin: 2rem auto;
   padding: 0 1rem;
 }
 
+.description {
+  margin-top: 0;
+  color: var(--muted);
+}
+
 .card {
+  margin-bottom: 1.25rem;
   padding: 1.5rem;
-  border: 1px solid #dde3e9;
+  border: 1px solid var(--border);
   border-radius: 8px;
   background-color: var(--card);
 }
@@ -54,20 +75,166 @@ body {
   font-size: 1.2rem;
 }
 
-.status {
-  padding: 0.5rem 0.75rem;
-  border-radius: 4px;
-  background-color: #eef3f8;
+/* Form */
+.route-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field select {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: #ffffff;
+}
+
+.field select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.button {
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--primary);
+  cursor: pointer;
+}
+
+.button:hover:enabled {
+  background-color: var(--primary-dark);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error message */
+.alert {
+  margin: 1rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
   font-size: 0.95rem;
 }
 
-.setup-ok {
-  background-color: #e7f6ec;
+.alert-error {
+  color: var(--error-text);
+  background-color: var(--error-bg);
+  border: 1px solid #f5c2c2;
 }
 
-.site-footer {
-  padding: 1rem;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #5a6673;
+/* Result */
+.distance-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  background-color: var(--step);
+}
+
+.distance-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.distance-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.distance-unit {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.path-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--card);
+  font-size: 0.95rem;
+}
+
+.path-list li::before {
+  content: counter(step-number);
+  counter-increment: step-number;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+.path-list {
+  counter-reset: step-number;
+}
+
+/* An arrow after each step except the last one */
+.path-list li:not(:last-child)::after {
+  content: "\2192";
+  color: var(--muted);
+}
+
+.result-note {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+  .site-header {
+    padding: 1.5rem 1rem;
+  }
+
+  .site-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .card {
+    padding: 1.1rem;
+  }
 }

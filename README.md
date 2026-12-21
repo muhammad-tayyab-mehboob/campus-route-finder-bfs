@@ -42,9 +42,9 @@ campus-route-finder/
 ├── .gitignore           # Files that Git must not track
 ├── algorithm/           # Search algorithms
 │   ├── __init__.py
-│   └── bfs.py           # BFS (placeholder in Phase 1)
+│   └── bfs.py           # BFS shortest path
 ├── data/                # Campus map data
-│   └── campus_map.py    # Graph data (placeholder in Phase 1)
+│   └── campus_map.py    # Campus graph as an adjacency list
 ├── templates/           # HTML files
 │   └── index.html       # Homepage
 ├── static/              # Files the browser loads directly
@@ -54,6 +54,7 @@ campus-route-finder/
 ├── tests/               # Automated tests
 │   └── __init__.py
 └── docs/                # Reports and diagrams
+    └── algorithm.md     # BFS explanation, pseudocode and dry run
 ```
 
 ## Installation
@@ -73,16 +74,22 @@ campus-route-finder/
 
 3. Activate the virtual environment.
 
+   Windows CMD:
+
+   ```bat
+   venv\Scripts\activate
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   .\venv\Scripts\Activate.ps1
+   ```
+
    Windows (Git Bash):
 
    ```bash
    source venv/Scripts/activate
-   ```
-
-   Windows (PowerShell):
-
-   ```powershell
-   venv\Scripts\Activate.ps1
    ```
 
    macOS or Linux:
@@ -105,6 +112,61 @@ python app.py
 
 Open <http://127.0.0.1:5000> in your browser. You see the homepage.
 
+## API Endpoints
+
+The backend gives these JSON endpoints to the frontend:
+
+| Endpoint | Method | Purpose |
+| --- | --- | --- |
+| `/api/locations` | GET | Return all campus location names |
+| `/api/find-route` | POST | Return the shortest route between two locations |
+
+`GET /api/locations` returns:
+
+```json
+{
+  "success": true,
+  "locations": ["Main Gate", "Parking Area", "Administration Block", "..."]
+}
+```
+
+`POST /api/find-route` accepts:
+
+```json
+{
+  "start": "Main Gate",
+  "destination": "Library"
+}
+```
+
+A successful response:
+
+```json
+{
+  "success": true,
+  "path": ["Main Gate", "Administration Block", "Library"],
+  "distance": 2,
+  "message": "Route found successfully"
+}
+```
+
+If no route exists, the response is:
+
+```json
+{
+  "success": false,
+  "path": [],
+  "distance": null,
+  "message": "No route exists between these locations"
+}
+```
+
+`distance` is the number of edges (connections) on the route.
+Missing input gives HTTP 400. An unknown location gives HTTP 404.
+
+Read [docs/algorithm.md](docs/algorithm.md) for the full explanation of BFS,
+the pseudocode, a step-by-step dry run, and the time and space complexity.
+
 ## Development Status
 
 **Phase 1: Project structure. Done.**
@@ -114,13 +176,19 @@ Open <http://127.0.0.1:5000> in your browser. You see the homepage.
 - [x] README, requirements and .gitignore
 - [x] Git repository and first commit
 
-**Phase 2: Planned.**
+**Phase 2A: BFS algorithm and backend. Done.**
 
-- [ ] Campus map data
-- [ ] BFS implementation
-- [ ] Route finding route on the server
+- [x] Campus map data as an undirected, unweighted graph
+- [x] BFS implementation with shortest path reconstruction
+- [x] API endpoints for locations and route finding
+- [x] Algorithm documentation in `docs/algorithm.md`
 
-**Phase 3: Planned.**
+**Phase 2B: Frontend. Planned.**
+
+- [ ] Connect the page to the API
+- [ ] Show the route and the distance
+
+**Phase 3: Testing and documentation. Planned.**
 
 - [ ] Complete user interface
 - [ ] Tests

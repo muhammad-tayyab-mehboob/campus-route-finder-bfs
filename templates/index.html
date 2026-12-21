@@ -10,17 +10,55 @@
 <body>
   <header class="site-header">
     <h1>Campus Route Finder</h1>
-    <p class="subtitle">Find the shortest path between campus places with BFS</p>
+    <p class="subtitle">Find the shortest walking route between two campus locations</p>
   </header>
 
   <main class="container">
+    <p class="description">
+      Choose a starting location and a destination. The application uses
+      breadth-first search (BFS) to find the route with the fewest connections.
+      The distance is the number of connections (edges) on the route.
+    </p>
+
+    <!-- The form sends the two locations to the backend. -->
     <section class="card">
-      <h2>Phase 1: Project Setup</h2>
-      <p>
-        This is the basic homepage. The BFS algorithm and the campus map are
-        added in the next phases.
-      </p>
-      <p id="status" class="status">JavaScript is not loaded yet.</p>
+      <form id="route-form" class="route-form">
+        <div class="field">
+          <label for="start-select">Starting location</label>
+          <select id="start-select" name="start" required>
+            <option value="">Loading locations...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="destination-select">Destination</label>
+          <select id="destination-select" name="destination" required>
+            <option value="">Loading locations...</option>
+          </select>
+        </div>
+
+        <button id="find-route-button" type="submit" class="button" disabled>
+          Find Route
+        </button>
+      </form>
+
+      <!-- Short messages, for example a missing choice or a server problem. -->
+      <p id="error-message" class="alert alert-error" role="alert" hidden></p>
+    </section>
+
+    <!-- The route and the distance stay hidden until a search is done. -->
+    <section id="result-card" class="card result-card" hidden>
+      <h2>Shortest Route</h2>
+
+      <div class="distance-box">
+        <span class="distance-label">Total distance</span>
+        <span id="distance-value" class="distance-value">-</span>
+        <span class="distance-unit">connections (edges)</span>
+      </div>
+
+      <ol id="path-list" class="path-list"></ol>
+
+      <p id="result-note" class="result-note" hidden></p>
     </section>
   </main>
 

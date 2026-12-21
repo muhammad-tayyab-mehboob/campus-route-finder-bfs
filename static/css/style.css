@@ -1,0 +1,73 @@
+/* Campus Route Finder - basic styles (Phase 1) */
+
+:root {
+  --primary: #1f4e79;
+  --background: #f4f6f8;
+  --text: #1c1c1c;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--background);
+  line-height: 1.6;
+}
+
+.site-header {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  margin: 0.5rem 0 0;
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid #dde3e9;
+  border-radius: 8px;
+  background-color: var(--card);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.status {
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  background-color: #eef3f8;
+  font-size: 0.95rem;
+}
+
+.setup-ok {
+  background-color: #e7f6ec;
+}
+
+.site-footer {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #5a6673;
+}

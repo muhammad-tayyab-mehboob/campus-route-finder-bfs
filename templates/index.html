@@ -9,61 +9,77 @@
 </head>
 <body>
   <header class="site-header">
-    <h1>Campus Route Finder</h1>
-    <p class="subtitle">Find the shortest walking route between two campus locations</p>
+    <div class="header-inner">
+      <h1>Campus Route Finder</h1>
+      <p class="subtitle">Find the shortest path between two campus places using BFS</p>
+    </div>
   </header>
 
   <main class="container">
-    <p class="description">
-      Choose a starting location and a destination. The application uses
-      breadth-first search (BFS) to find the route with the fewest connections.
-      The distance is the number of connections (edges) on the route.
-    </p>
-
-    <!-- The form sends the two locations to the backend. -->
-    <section class="card">
-      <form id="route-form" class="route-form">
+    <!-- Control panel: choose start and destination, then find the route. -->
+    <section class="card controls" aria-label="Route controls">
+      <form id="route-form" class="route-form" autocomplete="off">
         <div class="field">
-          <label for="start-select">Starting location</label>
-          <select id="start-select" name="start" required>
-            <option value="">Loading locations...</option>
+          <label for="start">From</label>
+          <select id="start" name="start" required>
+            <option value="">Loading locations…</option>
           </select>
         </div>
 
-        <div class="field">
-          <label for="destination-select">Destination</label>
-          <select id="destination-select" name="destination" required>
-            <option value="">Loading locations...</option>
-          </select>
-        </div>
-
-        <button id="find-route-button" type="submit" class="button" disabled>
-          Find Route
+        <button type="button" id="swap" class="swap-btn" title="Swap start and destination" aria-label="Swap start and destination">
+          &#8646;
         </button>
+
+        <div class="field">
+          <label for="destination">To</label>
+          <select id="destination" name="destination" required>
+            <option value="">Loading locations…</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="find-btn" class="btn btn-primary">Find Route</button>
+          <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+        </div>
       </form>
-
-      <!-- Short messages, for example a missing choice or a server problem. -->
-      <p id="error-message" class="alert alert-error" role="alert" hidden></p>
     </section>
 
-    <!-- The route and the distance stay hidden until a search is done. -->
-    <section id="result-card" class="card result-card" hidden>
-      <h2>Shortest Route</h2>
+    <div class="layout">
+      <!-- Visual campus map. Nodes and edges are drawn by JavaScript. -->
+      <section class="card map-card" aria-label="Campus map">
+        <div class="card-head">
+          <h2>Campus Map</h2>
+          <span class="hint">The highlighted path is the shortest route.</span>
+        </div>
+        <div class="map-wrap">
+          <svg id="map" viewBox="0 0 820 520" role="img" aria-label="Graph of campus locations and their connections"></svg>
+        </div>
+      </section>
 
-      <div class="distance-box">
-        <span class="distance-label">Total distance</span>
-        <span id="distance-value" class="distance-value">-</span>
-        <span class="distance-unit">connections (edges)</span>
-      </div>
+      <!-- Result panel: the path and the distance. -->
+      <section class="card result-card" aria-label="Route result">
+        <div class="card-head">
+          <h2>Result</h2>
+        </div>
 
-      <ol id="path-list" class="path-list"></ol>
+        <p id="status" class="status" role="status" aria-live="polite">
+          Choose a start and a destination, then press <strong>Find Route</strong>.
+        </p>
 
-      <p id="result-note" class="result-note" hidden></p>
-    </section>
+        <div id="result" class="result hidden">
+          <div class="distance-badge">
+            <span class="distance-number" id="distance">0</span>
+            <span class="distance-label">steps</span>
+          </div>
+          <h3 class="route-title">Shortest route</h3>
+          <ol id="route-path" class="route-path"></ol>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <p>Analysis of Algorithms course project</p>
+    <p>Analysis of Algorithms course project &middot; Shortest path with Breadth-First Search</p>
   </footer>
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
